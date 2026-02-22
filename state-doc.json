@@ -1,0 +1,157 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "States API",
+    "description": "TailsFunState module",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/state/announcement": {
+      "get": {
+        "tags": [
+          "state"
+        ],
+        "summary": "Get announcement",
+        "operationId": "getAnnouncement",
+        "responses": {
+          "200": {
+            "description": "AnnouncementGetQueryResult",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnouncementGetQueryResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "state"
+        ],
+        "summary": "Update announcement",
+        "operationId": "updateAnnouncement",
+        "requestBody": {
+          "description": "AnnouncementUpdateCommand",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnouncementUpdateCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "AnnouncementUpdateCommandResult",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnouncementUpdateCommandResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/state/health-check": {
+      "get": {
+        "tags": [
+          "state"
+        ],
+        "summary": "Get health check",
+        "operationId": "getHealthCheck",
+        "responses": {
+          "200": {
+            "description": "status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnnouncementDto": {
+        "required": [
+          "message",
+          "is_application_available"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "icon_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "is_application_available": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AnnouncementGetQueryResult": {
+        "properties": {
+          "announcement": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementDto"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "AnnouncementUpdateCommand": {
+        "properties": {
+          "announcement": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementDto"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "AnnouncementUpdateCommandResult": {
+        "properties": {
+          "announcement": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AnnouncementDto"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "security": [],
+  "tags": [
+    {
+      "name": "state",
+      "description": "state"
+    }
+  ]
+}

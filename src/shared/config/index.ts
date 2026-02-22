@@ -1,0 +1,1 @@
+export { ADMIN_MENU } from './nav-config';
